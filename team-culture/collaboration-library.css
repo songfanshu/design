@@ -33,3 +33,16 @@ body.collaboration-library{height:auto;min-height:100dvh;display:block;overflow-
 @media(prefers-reduced-motion:reduce){
  .collaboration-library .slide,.collaboration-library .slide.active,.collaboration-library .dots button{transition:none}
 }
+
+/* Consistent university green and generous paper layout. */
+body.collaboration-library{color:#153b30;background:#fff}
+.collaboration-library header{border-bottom:1px solid #dce5dc}
+.collaboration-library .brand{color:#075b39}
+.collaboration-library .paper-search{border-right:1px solid #dce5dc}
+.collaboration-library .paper-search input,.collaboration-library .paper-search select,.collaboration-library .paper-search button{border-color:#cddbd0;border-radius:0;color:#153b30}
+.collaboration-library .paper-search button[type=submit]{background:#075b39;border-color:#075b39;color:white}
+.collaboration-library .paper-heading{color:#123e31;font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif}
+.collaboration-library .paper-entry{padding-bottom:36px;border-bottom:1px solid #dce5dc}
+.collaboration-library .carousel{border:1px solid #dce5dc;border-radius:0;background:#fff;box-shadow:none}
+.collaboration-library .slide-copy h2{color:#153b30}
+.collaboration-library .slide-copy p{color:#536b5e}
