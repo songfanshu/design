@@ -538,3 +538,32 @@ transition:transform .18s ease;
   box-shadow:none;
   filter:brightness(0) invert(1);
 }
+
+/* AMBIC 2026: warm-white academic editorial pages. */
+.rd-page{color:#153b30;background:#f8faf7}
+.rd-header{padding:17px 3.2vw;border-color:#dce5dc;gap:25px}
+.rd-header nav a{color:#335a49;font-weight:600;font-size:14px}
+.rd-header nav a:hover,.rd-header nav a[aria-current]{color:#075b39;border-color:#075b39}
+.rd-paper-poster .rd-shell{padding:26px clamp(16px,3vw,45px) 45px}
+.rd-paper-poster .rd-layout{background:#fff;border:1px solid #dce5dc;padding:0;overflow:hidden}
+.rd-paper-poster .rd-poster-heading{background:#123e31;border:none;padding:clamp(20px,3.5vw,44px)}
+.rd-paper-poster .rd-poster-title h1{font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;font-size:clamp(24px,2.3vw,38px);line-height:1.4}
+.rd-paper-poster .rd-poster-title p,.rd-paper-poster .rd-poster-title>span{color:#e7eee6}
+.rd-paper-poster .rd-poster-tools{padding:5px 16px;background:#f4f8f4}
+.rd-paper-poster .rd-poster-tools nav{color:#075b39;border-color:#dce5dc;gap:10px 24px}
+.rd-paper-poster .rd-poster-tools nav a[aria-current]{color:#075b39;border-bottom:2px solid #af9054}
+.rd-paper-poster .rd-scope{padding:24px clamp(16px,2.8vw,42px);gap:22px}
+.rd-paper-poster .rd-scope section{background:#f7faf6;border:0;border-left:2px solid #af9054;padding:15px 18px}
+.rd-paper-poster .rd-scope h2{color:#123e31;font-size:17px}
+.rd-paper-poster .rd-scope p{color:#526c60;font-size:14px;line-height:1.8}
+.rd-paper-poster .rd-layout>article{padding:0 clamp(16px,2.8vw,42px) 24px}
+.rd-paper-poster .rd-studies.rd-three-panels{gap:22px}
+.rd-paper-poster .rd-study{--panel-color:#075b39;--panel-tint:#f5f8f3;border-color:#dce5dc!important;border-radius:0;background:#fff}
+.rd-paper-poster .rd-study h2{background:#123e31;color:#fff;font-size:clamp(18px,1.8vw,25px);line-height:1.5;border:0;padding:15px 18px}
+.rd-paper-poster .rd-study p{color:#455f53;line-height:1.85;background:#f6f9f5}
+.rd-paper-poster .rd-journal,.rd-paper-poster .rd-paper-links,.rd-paper-poster .rd-reference h2,.rd-paper-poster .rd-direction-nav{color:#075b39}
+.rd-paper-poster .rd-reference{border-top-color:#075b39;background:#fff}
+.rd-paper-poster .rd-paper-links a{color:#075b39;font-weight:bold}
+.rd-paper-poster .rd-direction-nav a{border-bottom:1px solid #af9054;padding-bottom:4px}
+.rd-footer{color:#718579;border-color:#dce5dc}
+@media(max-width:800px){.rd-header{position:relative;flex-wrap:wrap;gap:12px}.rd-header nav{gap:10px 17px}.rd-paper-poster .rd-scope{grid-template-columns:1fr;gap:12px}.rd-paper-poster .rd-poster-heading{padding:25px 18px}.rd-paper-poster .rd-layout>article{padding-bottom:18px}}
