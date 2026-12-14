@@ -247,3 +247,15 @@
     border-radius:11px;
   }
 }
+
+/* Unified AMBIC styling for team detail pages. */
+body{background:#fff;color:#153b30}
+body>header{border-bottom:1px solid #dce5dc}
+body>header .brand{color:#075b39;letter-spacing:.07em}
+body>header .back{background:white;color:#075b39;border:1px solid #dce5dc;border-radius:0}
+.breadcrumb,.eyebrow{color:#718579}
+main .hero{background:#f4f8f4;border-radius:0;border:1px solid #dce5dc;box-shadow:none}
+main .hero h1,.section-heading,.academic-copy h1{font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;color:#123e31}
+main .topic,main .practice{border-radius:0;box-shadow:none;border:1px solid #dce5dc;background:#f8faf7}
+main .related a{border-radius:0;border-color:#dce5dc;background:#fff;color:#075b39}
+.academic-gallery-page .academic-carousel__slide img{border:0!important;outline:0!important;border-radius:0!important;box-shadow:none!important}
