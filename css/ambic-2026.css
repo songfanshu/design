@@ -810,6 +810,17 @@ body.initializing #pages>.page { transition:none; }
 #publications .pub-journal { font-style:italic; }
 #publications .pub-doi { color:#286747; }
 #publications .pub-reference:hover .pub-doi { text-decoration:underline; text-underline-offset:3px; }
+#publications .pub-video-link {
+  grid-column:2;
+  justify-self:start;
+  margin-top:5px;
+  color:var(--green);
+  font-family:var(--sans);
+  font-size:14px;
+  font-weight:600;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
 
 /* The team photograph uses a non-destructive 1380 × 720 crop of the original
    1536 × 1050 source, beginning 95 px from the left and 240 px from the top. */
