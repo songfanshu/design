@@ -923,8 +923,13 @@ body.initializing #pages>.page { transition:none; }
 @media (hover:hover) and (pointer:fine) {
   #contact .map-text-link:hover { transform:translateY(-3px) scale(1.055);text-decoration:none; }
 }
-#contact .contact-faculty-emails { max-width:1320px;margin:40px auto 0;padding-top:32px;border-top:1px solid var(--line); }
-#contact .faculty-email-list>div { border-radius:0;background:#fff; }
+#contact .contact-phone { width:100%;text-align:center; }
+#contact .contact-faculty-emails { margin:18px auto 0;text-align:center; }
+#contact .contact-faculty-emails h3 { font-size:13px;font-weight:400;color:#182520;margin:0 0 8px; }
+#contact .faculty-email-list { display:grid;grid-template-columns:1fr;gap:6px;list-style:none;margin:0;padding:0; }
+#contact .faculty-email-list li { display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:0 8px;min-width:0; }
+#contact .faculty-email-list a { font-size:14px;line-height:1.65;overflow-wrap:anywhere;min-width:0; }
+#contact .faculty-email-list .faculty-name { color:#182520; }
 #contact .page-footer { max-width:1320px;margin-inline:auto; }
 
 @media(max-width:1000px) {
@@ -956,6 +961,7 @@ body.initializing #pages>.page { transition:none; }
   #contact .contact-research-figure img { max-width:560px; }
   #contact .contact-info { grid-template-columns:1fr;gap:24px;padding-top:22px; }
   #contact .contact-info>div { justify-self:start!important;text-align:left!important; }
+  #contact .contact-info>div.contact-phone { justify-self:center!important;text-align:center!important; }
   #contact .section-head { display:block;margin-bottom:24px; }
   #contact .section-head .text-link { display:inline-block;margin-top:12px; }
   #contact .map-layout { grid-template-columns:1fr;gap:24px; }
