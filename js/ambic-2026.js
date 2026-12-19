@@ -32,6 +32,7 @@
     lastRoute = id;
     pages.forEach((p,i)=>{
       const active = p === page;
+      if (active) p.classList.remove('unvisited');
       p.classList.toggle('active',active);
       p.classList.toggle('before',i<index);
       p.classList.toggle('leaving',!initial && p === oldPage && oldPage !== page);
@@ -43,12 +44,15 @@
       else a.removeAttribute('aria-current');
     });
     closeMenu();
+    document.title = page.getAttribute('aria-label') + ' | AMBIC · 中山大学先进集成电路材料与类脑芯片课题组';
     if(push && location.hash !== '#'+id) history.pushState({page:id},'', '#'+id);
     if(target === page) {
       if(push || initial) page.scrollTop=0;
     } else {
+      if (target.matches('details.roster-person')) target.open = true;
+      const inset = page === team ? rosterNav.offsetHeight + 8 : 0;
       const offset = target.getBoundingClientRect().top - page.getBoundingClientRect().top + page.scrollTop;
-      page.scrollTo({top:Math.max(0,offset),behavior:push&&!reduced.matches&&oldPage===page?'smooth':'auto'});
+      page.scrollTo({top:Math.max(0,offset-inset),behavior:push&&!reduced.matches&&oldPage===page?'smooth':'auto'});
     }
     if(push && focusedInsideOld && oldPage !== page){
       page.tabIndex=-1;page.focus({preventScroll:true});
@@ -90,7 +94,7 @@
       if(nav.classList.contains('open')){closeMenu();menu.focus();}
       return;
     }
-    if(e.defaultPrevented||e.target.closest('input,textarea,select,button,[contenteditable],dialog,.home-carousel'))return;
+    if(e.altKey||e.metaKey||e.ctrlKey||e.defaultPrevented||e.target.closest('input,textarea,select,button,[contenteditable],dialog,.home-carousel'))return;
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();movePage(e.key==='ArrowRight'?1:-1);}
   });
   let pageTouch=null;
@@ -125,7 +129,7 @@
     if(pause.getAttribute('aria-pressed')!==String(paused))pause.innerHTML=paused?playIcon:pauseIcon;
     pause.setAttribute('aria-pressed',String(paused));
     pause.setAttribute('aria-label',paused?'播放自动轮播':'暂停自动轮播');
-    if(!paused&&!focused&&!hovered&&visible&&!document.hidden&&activePage==='home')timer=setInterval(()=>renderSlide(slide+1),6500);
+    if(!paused&&!finder.open&&!focused&&!hovered&&visible&&!document.hidden&&activePage==='home')timer=setInterval(()=>renderSlide(slide+1),6500);
   }
   function changeSlide(i){renderSlide(i);syncCarousel();}
   dots.forEach((b,i)=>b.addEventListener('click',()=>changeSlide(i)));
@@ -217,6 +221,143 @@
   dialog.querySelector('.portrait-close').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
 
+  const team = document.getElementById('team');
+  const rosterNav = team.querySelector('.team-roster-nav');
+  const groups = [...rosterNav.querySelectorAll('a')].map(link => ({
+    link, row: document.getElementById(link.hash.slice(1))
+  }));
+  const backTop = document.querySelector('.back-top');
+  function updateScrollControls() {
+    const current = document.getElementById(activePage);
+    backTop.hidden = current.scrollTop < current.clientHeight * .75;
+    if (current !== team) return;
+    const edge = rosterNav.getBoundingClientRect().bottom + 12;
+    const group = groups.filter(item => item.row.getBoundingClientRect().top <= edge).pop() || groups[0];
+    groups.forEach(item => {
+      if (item === group) item.link.setAttribute('aria-current', 'location');
+      else item.link.removeAttribute('aria-current');
+    });
+  }
+  pages.forEach(page => page.addEventListener('scroll', updateScrollControls, {passive:true}));
+  document.addEventListener('ambic:pagechange', updateScrollControls);
+  window.addEventListener('resize', updateScrollControls);
+  backTop.addEventListener('click', () => {
+    const current = document.getElementById(activePage);
+    current.tabIndex = -1;
+    current.focus({preventScroll:true});
+    current.scrollTo({top:0, behavior:reduced.matches ? 'auto' : 'smooth'});
+  });
+
+  const finder = document.getElementById('site-search');
+  const query = finder.querySelector('input');
+  const results = finder.querySelector('.search-results');
+  const entries = [];
+  function addEntry(category, label, href, extra = '') {
+    entries.push({category, label, href, keywords:normalize([category,label,extra].join(' '))});
+  }
+  nav.querySelectorAll('a').forEach(link => addEntry('栏目', link.textContent, link.hash));
+  document.querySelectorAll('.home-direction').forEach(section => {
+    addEntry('研究方向', section.querySelector('h2').textContent, section.querySelector('a').getAttribute('href'), section.textContent);
+  });
+  document.querySelectorAll('.roster-person,.roster-student').forEach((person,index) => {
+    if (!person.id) person.id = 'member-' + (index + 1);
+    const name = person.querySelector('.roster-person-name strong,.roster-student-name').textContent;
+    const role = person.closest('.roster-row').querySelector('h3').textContent;
+    addEntry('团队成员', name + ' · ' + role, '#' + person.id, person.textContent);
+  });
+  document.querySelectorAll('.updates-feature,.update-item').forEach(link => {
+    addEntry('动态新闻', link.querySelector('h3').textContent, link.getAttribute('href'), link.textContent);
+  });
+  papers.forEach(paper => {
+    const reference = paper.querySelector('.pub-reference');
+    addEntry('论文', paper.querySelector('.pub-title').textContent, reference.href, reference.textContent);
+    const video = paper.querySelector('.pub-video-link');
+    if (video) addEntry('实验视频', video.textContent, video.getAttribute('href'), reference.textContent);
+
+    const copy = document.createElement('button');
+    copy.className = 'copy-reference';
+    copy.textContent = '复制引用';
+    copy.setAttribute('aria-live','polite');
+    let reset;
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(reference.textContent.trim());
+        copy.textContent = '已复制';
+      } catch {
+        const selection = window.getSelection();
+        selection.selectAllChildren(reference);
+        copy.textContent = '请手动复制';
+      }
+      clearTimeout(reset);
+      reset = setTimeout(() => { copy.textContent = '复制引用'; }, 2200);
+    });
+    paper.append(copy);
+  });
+
+  function searchSite() {
+    const tokens = normalize(query.value.trim()).split(/\s+/).filter(Boolean);
+    const matches = tokens.length
+      ? entries.filter(entry => tokens.every(token => entry.keywords.includes(token)))
+      : entries.filter(entry => entry.category === '栏目');
+    finder.querySelector('[role="status"]').textContent = !tokens.length ? '快速访问'
+      : matches.length ? '找到 ' + matches.length + ' 条结果' : '未找到相关内容，请尝试其他关键词。';
+    results.replaceChildren(...matches.map(entry => {
+      const link = document.createElement('a');
+      link.href = entry.href;
+      if (entry.href.startsWith('https:')) {
+        link.target = '_blank';
+        link.rel = 'noopener';
+      }
+      const category = document.createElement('span');
+      category.textContent = entry.category;
+      link.append(category, entry.label);
+      return link;
+    }));
+    results.scrollTop = 0;
+  }
+  function openSearch() {
+    closeMenu();
+    query.value = '';
+    searchSite();
+    finder.showModal();
+    syncCarousel();
+    query.focus();
+  }
+  document.querySelector('.search-open').addEventListener('click', openSearch);
+  finder.addEventListener('close', syncCarousel);
+  finder.querySelector('button').addEventListener('click', () => finder.close());
+  finder.addEventListener('click', event => {
+    if (event.target === finder || event.target.closest('a')) finder.close();
+  });
+  query.addEventListener('input', searchSite);
+  query.addEventListener('keydown', event => {
+    if (event.isComposing) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      finder.close();
+    }
+    if (event.key === 'Enter') results.firstElementChild?.click();
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      results.firstElementChild?.focus();
+    }
+  });
+  results.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    event.preventDefault();
+    if (event.key === 'ArrowUp') (event.target.previousElementSibling || query).focus();
+    else event.target.nextElementSibling?.focus();
+  });
+  document.addEventListener('keydown', event => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' && !dialog.open) {
+      event.preventDefault();
+      openSearch();
+    }
+  });
+
+
+  // Defer layout and lazy images until each section is first opened.
+  pages.forEach(page => page.classList.add('unvisited'));
   document.body.classList.add('initializing');
   renderSlide(0);
   show(location.hash.slice(1)||new URLSearchParams(location.search).get('page')||'home',{initial:true});
