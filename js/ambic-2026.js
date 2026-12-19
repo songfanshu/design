@@ -151,7 +151,42 @@
   reduced.addEventListener('change',e=>{if(e.matches)paused=true;syncCarousel();});
   if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;syncCarousel();},{root:home,threshold:.25}).observe(hero);
 
-  // Publications can be searched by title, journal, or year.
+  // Research output categories use accessible tabs and retain the paper filters.
+  const outputTabs = document.querySelector('.research-output-nav');
+  const outputButtons = [...outputTabs.querySelectorAll('[role="tab"]')];
+  const mobileOutputTabs = window.matchMedia('(max-width:850px)');
+  function syncOutputOrientation() {
+    outputTabs.setAttribute('aria-orientation', mobileOutputTabs.matches ? 'horizontal' : 'vertical');
+  }
+  function showOutput(button) {
+    outputButtons.forEach(tab => {
+      const selected = tab === button;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
+    });
+  }
+  outputButtons.forEach(button => button.addEventListener('click', () => showOutput(button)));
+  outputTabs.addEventListener('keydown', event => {
+    const current = outputButtons.indexOf(event.target);
+    if (current < 0) return;
+    const horizontal = mobileOutputTabs.matches;
+    const previous = horizontal ? 'ArrowLeft' : 'ArrowUp';
+    const next = horizontal ? 'ArrowRight' : 'ArrowDown';
+    let index = current;
+    if (event.key === 'Home') index = 0;
+    else if (event.key === 'End') index = outputButtons.length - 1;
+    else if (event.key === previous) index = (current - 1 + outputButtons.length) % outputButtons.length;
+    else if (event.key === next) index = (current + 1) % outputButtons.length;
+    else return;
+    event.preventDefault();
+    outputButtons[index].focus();
+    showOutput(outputButtons[index]);
+  });
+  syncOutputOrientation();
+  mobileOutputTabs.addEventListener('change', syncOutputOrientation);
+
+  // Publications can be searched by author, title, journal, DOI, or year.
   const search=document.getElementById('paper-search'),year=document.getElementById('paper-year');
   const papers=[...document.querySelectorAll('.publication-list .publication')];
   const normalize=v=>v.normalize('NFKC').toLocaleLowerCase().replace(/[–—−]/g,'-');
