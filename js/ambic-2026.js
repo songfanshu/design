@@ -7,6 +7,7 @@
   const home = document.getElementById('home');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let activePage = 'home';
+  let lastRoute = null;
   let mapLoaded = false;
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
@@ -28,10 +29,12 @@
     const oldPage = pages.find(p=>p.id === activePage);
     const focusedInsideOld = oldPage?.contains(document.activeElement);
     activePage = page.id;
+    lastRoute = id;
     pages.forEach((p,i)=>{
       const active = p === page;
       p.classList.toggle('active',active);
       p.classList.toggle('before',i<index);
+      p.classList.toggle('leaving',!initial && p === oldPage && oldPage !== page);
       p.inert = !active;
       p.setAttribute('aria-hidden',String(!active));
     });
@@ -69,7 +72,10 @@
       e.preventDefault();show(raw,{push:true});
     }else if(!nav.contains(e.target)&&!menu.contains(e.target))closeMenu();
   });
-  const syncRoute=()=>show(location.hash.slice(1)||new URLSearchParams(location.search).get('page')||'home');
+  const syncRoute=()=>{
+    const raw=location.hash.slice(1)||new URLSearchParams(location.search).get('page')||'home';
+    if(resolveRoute(raw).id!==lastRoute)show(raw);
+  };
   window.addEventListener('popstate',syncRoute);
   window.addEventListener('hashchange',syncRoute);
 
@@ -80,7 +86,10 @@
     if(next.id!==activePage)show(next.id,{push:true});
   }
   document.addEventListener('keydown',e=>{
-    if(e.key==='Escape'){closeMenu();return;}
+    if(e.key==='Escape'){
+      if(nav.classList.contains('open')){closeMenu();menu.focus();}
+      return;
+    }
     if(e.defaultPrevented||e.target.closest('input,textarea,select,button,[contenteditable],dialog,.home-carousel'))return;
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();movePage(e.key==='ArrowRight'?1:-1);}
   });
@@ -101,8 +110,9 @@
   const hero=document.querySelector('.home-carousel');
   const slides=[...hero.querySelectorAll('.home-carousel-slide')];
   const dots=[...hero.querySelectorAll('[data-hero-slide]')];
+  const steps=[...hero.querySelectorAll('[data-hero-step]')];
   const pause=hero.querySelector('[data-hero-pause]');
-  let slide=0,timer=null,paused=reduced.matches,visible=true,focused=false;
+  let slide=0,timer=null,paused=reduced.matches,visible=true,focused=false,hovered=false;
   const pauseIcon='<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="4" y="3" width="3" height="10" rx=".5"/><rect x="9" y="3" width="3" height="10" rx=".5"/></svg>';
   const playIcon='<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M5 3l8 5-8 5z"/></svg>';
   function renderSlide(i){
@@ -112,14 +122,17 @@
   }
   function syncCarousel(){
     clearInterval(timer);timer=null;
-    pause.innerHTML=paused?playIcon:pauseIcon;
+    if(pause.getAttribute('aria-pressed')!==String(paused))pause.innerHTML=paused?playIcon:pauseIcon;
     pause.setAttribute('aria-pressed',String(paused));
     pause.setAttribute('aria-label',paused?'播放自动轮播':'暂停自动轮播');
-    if(!paused&&!focused&&visible&&!document.hidden&&activePage==='home')timer=setInterval(()=>renderSlide(slide+1),5000);
+    if(!paused&&!focused&&!hovered&&visible&&!document.hidden&&activePage==='home')timer=setInterval(()=>renderSlide(slide+1),6500);
   }
   function changeSlide(i){renderSlide(i);syncCarousel();}
   dots.forEach((b,i)=>b.addEventListener('click',()=>changeSlide(i)));
+  steps.forEach(b=>b.addEventListener('click',()=>changeSlide(slide+Number(b.dataset.heroStep))));
   pause.addEventListener('click',()=>{paused=!paused;syncCarousel();});
+  hero.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'){hovered=true;syncCarousel();}});
+  hero.addEventListener('pointerleave',()=>{hovered=false;syncCarousel();});
   hero.addEventListener('focusin',e=>{focused=e.target.matches(':focus-visible');syncCarousel();});
   hero.addEventListener('focusout',e=>{if(!hero.contains(e.relatedTarget)){focused=false;syncCarousel();}});
   hero.addEventListener('keydown',e=>{
@@ -135,6 +148,7 @@
   },{passive:true});
   document.addEventListener('visibilitychange',syncCarousel);
   document.addEventListener('ambic:pagechange',syncCarousel);
+  reduced.addEventListener('change',e=>{if(e.matches)paused=true;syncCarousel();});
   if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;syncCarousel();},{root:home,threshold:.25}).observe(hero);
 
   // Publications can be searched by title, journal, or year.
@@ -150,6 +164,7 @@
     });
     document.getElementById('paper-count').textContent='共 '+count+' 篇';
     document.getElementById('paper-empty').hidden=count!==0;
+    document.querySelector('.publication-list').hidden=count===0;
   }
   search.addEventListener('input',filterPapers);year.addEventListener('change',filterPapers);
   document.getElementById('paper-reset').addEventListener('click',()=>{search.value='';year.value='';filterPapers();});

@@ -259,3 +259,31 @@ main .hero h1,.section-heading,.academic-copy h1{font-family:"Noto Serif SC","So
 main .topic,main .practice{border-radius:0;box-shadow:none;border:1px solid #dce5dc;background:#f8faf7}
 main .related a{border-radius:0;border-color:#dce5dc;background:#fff;color:#075b39}
 .academic-gallery-page .academic-carousel__slide img{border:0!important;outline:0!important;border-radius:0!important;box-shadow:none!important}
+
+/* Team-culture pages use the same calm visual language as the home page. */
+body { background:#f3f7f4; color:#183b32; }
+body>header { padding-inline:clamp(20px,3.8vw,64px); box-shadow:0 3px 20px #123d3308; }
+body>header .brand { color:#086348; }
+body>header .back { border-radius:7px; padding:8px 16px; transition:background .2s; }
+body>header .back:hover { background:#e6f0e9; }
+main .hero {
+  background:linear-gradient(120deg,#e8f2eb,#f9fbf9);
+  border-color:#cfdfd4;
+  border-radius:16px;
+  padding:clamp(30px,5vw,66px);
+}
+main .hero h2 { color:#305747; }
+main .hero p { color:#456255; }
+main .hero .eyebrow { color:#086348; }
+main .hero .tags span { color:#285c46; border-color:#b8d0be; }
+main .topic,main .practice { border-radius:12px; background:white; }
+main .topic h3 { color:#183b32; }
+main .practice { border-left:3px solid #b7a16e; }
+main .related a { border-radius:7px; }
+main .related a:hover { background:#e6f0e9; color:#086348; }
+.academic-gallery-page { background:#f3f7f4; }
+.academic-carousel__viewport { border-radius:16px; box-shadow:0 14px 42px #123d3317; }
+@media(max-width:760px) {
+  body>header .back { padding:6px 12px; }
+  main .hero { padding:28px 22px; }
+}

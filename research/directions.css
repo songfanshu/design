@@ -567,3 +567,29 @@ transition:transform .18s ease;
 .rd-paper-poster .rd-direction-nav a{border-bottom:1px solid #af9054;padding-bottom:4px}
 .rd-footer{color:#718579;border-color:#dce5dc}
 @media(max-width:800px){.rd-header{position:relative;flex-wrap:wrap;gap:12px}.rd-header nav{gap:10px 17px}.rd-paper-poster .rd-scope{grid-template-columns:1fr;gap:12px}.rd-paper-poster .rd-poster-heading{padding:25px 18px}.rd-paper-poster .rd-layout>article{padding-bottom:18px}}
+
+/* Match the laboratory's editorial navigation and figure cards. */
+.rd-page { background:#f3f7f4; color:#183b32; }
+.rd-header { padding:17px clamp(24px,3.6vw,64px); box-shadow:0 3px 20px #0f302b08; }
+.rd-header nav a { padding:7px 11px; border-radius:6px; transition:background .2s,color .2s; }
+.rd-header nav a:hover,.rd-header nav a[aria-current] { background:#e5f0e8; color:#086348; }
+.rd-paper-poster .rd-shell { padding-top:34px; }
+.rd-paper-poster .rd-layout { border-radius:16px; box-shadow:0 12px 38px #123e3108; }
+.rd-paper-poster .rd-poster-heading { background:linear-gradient(115deg,#24594a,#123d33 75%); }
+.rd-paper-poster .rd-poster-title h1 { font-size:clamp(26px,3vw,45px); }
+.rd-paper-poster .rd-poster-tools { background:#ecf3ed; padding:10px 16px; }
+.rd-paper-poster .rd-poster-tools nav { gap:12px 24px; }
+.rd-paper-poster .rd-scope section { background:#f1f6f2; border-radius:0 8px 8px 0; padding:18px 20px; }
+.rd-paper-poster .rd-scope p { font-size:15px; }
+.rd-paper-poster .rd-study { border-radius:10px; overflow:hidden; box-shadow:0 6px 19px #183b3208; }
+.rd-paper-poster .rd-study h2 { background:#164b3b; padding:16px 20px; }
+.rd-paper-poster .rd-study p { font-size:15px; background:#f4f7f5; }
+.rd-paper-poster .rd-paper-links a,.rd-paper-poster .rd-direction-nav a { text-underline-offset:4px; }
+.rd-paper-poster .rd-reference { border-top:1px solid #c9dacf; }
+.rd-footer { color:#566b62; }
+@media(max-width:800px) {
+  .rd-header { padding:16px 18px; }
+  .rd-header nav a { padding:5px 8px; font-size:14px; }
+  .rd-paper-poster .rd-shell { padding:18px 14px 30px; }
+  .rd-paper-poster .rd-poster-title h1 { font-size:clamp(23px,4.6vw,33px); }
+}
