@@ -93,3 +93,64 @@ body.collaboration-library { background:#f3f7f4!important; color:#183b32; }
   .collaboration-library .slide-copy h2 { font-size:24px; }
   .collaboration-library .slide-copy p { font-size:15px; }
 }
+
+/* Keep the paper title, illustration and reading link together. */
+body.collaboration-library header {
+  height:auto;
+  padding:14px clamp(20px,3.8vw,64px);
+  gap:14px;
+}
+.collaboration-library header .brand { min-width:0; }
+.collaboration-library header .brand img { display:block; height:auto; width:min(340px,100%); }
+.collaboration-library header .brand:hover img { transform:none; box-shadow:none; filter:none; }
+.collaboration-library header .back { flex:none; color:#086348; font-size:14px; border:0; padding:8px 0; }
+.collaboration-library main h1 {
+  margin:6px 0;
+  font:700 clamp(36px,3.7vw,56px)/1.2 "Noto Serif SC","SimSun",serif;
+}
+.collaboration-library main > .eyebrow { color:#086348; font-size:12px; letter-spacing:.14em; }
+.collaboration-library main .intro {
+  text-align:left;
+  color:#496358;
+  font:16px/1.7 "Microsoft YaHei",sans-serif;
+  margin:14px 0 32px!important;
+}
+.collaboration-library .paper-heading { font-size:clamp(22px,2vw,30px); }
+.collaboration-library .paper-search { top:112px; }
+.collaboration-library .slide-copy { overflow:auto; }
+.collaboration-library .paper-entry .read-paper {
+  color:#086348;
+  display:inline-block;
+  margin-top:14px;
+  font-size:15px;
+  font-weight:600;
+  text-decoration:none;
+}
+.collaboration-library .read-paper:hover { text-decoration:underline; text-underline-offset:4px; }
+.collaboration-library .controls { min-height:50px; }
+.collaboration-library .dots { gap:0; }
+.collaboration-library .controls .dots button { width:30px; height:40px; padding:0; background:none; box-shadow:none; border:0; }
+.collaboration-library .dots button::after {
+  content:"";
+  display:block;
+  width:8px;
+  height:8px;
+  background:#a4bbae;
+  border-radius:4px;
+  margin:auto;
+}
+.collaboration-library .dots button.active::after { width:20px; background:#086348; }
+@media(max-width:760px) {
+  .collaboration-library header .brand img { max-width:260px; }
+  .collaboration-library .paper-search { margin-bottom:4px; }
+  .collaboration-library .paper-search h2 { display:none; }
+  .collaboration-library .paper-search label { grid-row:1; margin-top:0; }
+  .collaboration-library .paper-search input,.collaboration-library .paper-search select { grid-row:2; min-width:0; font-size:16px; }
+  .collaboration-library .paper-search form { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .collaboration-library .paper-search button { margin-top:0; }
+  .collaboration-library .carousel { height:660px; }
+  .collaboration-library .slide { grid-template-rows:minmax(0,auto) minmax(185px,1fr); }
+  .collaboration-library .slide-copy { padding:16px; }
+  .collaboration-library .slide-copy h2 { font-size:22px; }
+  .collaboration-library .controls .dots button { width:24px; }
+}

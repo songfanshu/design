@@ -1,177 +1,78 @@
-/* Split layout for the academic-exchange detail page */
-.academic-gallery-page main{
-  width:100%;
-  max-width:1600px;
+.academic-gallery-page main {
   display:grid;
-  grid-template-columns:minmax(280px,.72fr) minmax(0,1.55fr);
-  gap:clamp(34px,5vw,88px);
   align-items:center;
-  padding:28px max(32px,4.5vw) 18px;
+  grid-template-columns:minmax(320px,.73fr) minmax(0,1.45fr);
+  gap:clamp(36px,4.6vw,76px);
+  padding-block:clamp(36px,5vh,76px);
 }
-
-.academic-copy{
-  align-self:center;
-  max-width:500px;
-  padding:10px 0 24px;
-}
-
-.academic-copy__kicker{
-  margin:0 0 12px;
-  color:#678072;
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:.22em;
-}
-
-.academic-copy h1{
-  margin:0;
-  color:#123c2e;
-  font-size:clamp(42px,5vw,72px);
-  line-height:1.05;
-  letter-spacing:.03em;
-}
-
-.academic-copy__rule{
-  width:74px;
-  height:3px;
-  margin:24px 0 28px;
-  background:#0b704c;
-}
-
-.academic-copy h2{
-  margin:0 0 20px;
-  color:#234f40;
-  font-size:clamp(20px,2vw,28px);
+.academic-copy .academic-copy__quote {
+  letter-spacing:.08em;
+  margin-top:24px;
   font-weight:600;
-  line-height:1.55;
+  font-size:14px;
 }
-
-.academic-copy p{
-  margin:0 0 16px;
-  color:#50685d;
-  font-size:15px;
-  line-height:1.9;
-  text-align:justify;
-}
-
-.academic-copy__quote{
-  margin-top:28px!important;
-  color:#0b704c!important;
-  font-weight:700;
-  letter-spacing:.12em;
-  text-align:left!important;
-}
-
-.academic-gallery-page .academic-carousel{
-  width:100%;
-  max-width:none;
-  min-width:0;
-  align-self:center;
-}
-
-.academic-gallery-page .academic-carousel__viewport{
-  height:min(68vh,720px);
-  min-height:430px;
-  background:#edf4f0;
+.academic-carousel { min-width:0; }
+.academic-carousel__viewport {
   overflow:hidden;
+  border-radius:14px;
+  background:#edf4ef;
+  touch-action:pan-y pinch-zoom;
 }
-
-.academic-gallery-page .academic-carousel__track,
-.academic-gallery-page .academic-carousel__slide{
-  height:100%;
-}
-
-/* Keep every photograph completely flush with its frame. */
-.academic-gallery-page .academic-carousel__slide{
-  justify-content:flex-end;
-  padding:0!important;
-  background:#edf4f0;
-  overflow:hidden;
-}
-
-.academic-gallery-page .academic-carousel__slide img{
+.academic-carousel__track { display:flex; transition:transform .48s cubic-bezier(.22,.8,.24,1); }
+.academic-carousel__slide { flex:0 0 100%; }
+.academic-carousel__slide button {
   display:block;
   width:100%;
-  height:100%;
+  padding:0;
+  border:0;
+  background:transparent;
+  cursor:zoom-in;
+}
+.academic-carousel__slide button:focus-visible { outline-offset:-4px; }
+.academic-carousel__slide img { width:100%; aspect-ratio:1.5; display:block; object-fit:contain; }
+.gallery-tools { display:flex; align-items:center; gap:10px; margin-top:14px; }
+.gallery-tools button,.academic-image-viewer button {
+  display:grid;
+  place-items:center;
+  padding:0;
+  width:44px;
+  height:44px;
+  border:1px solid var(--line);
+  border-radius:50%;
+  background:white;
+  color:var(--ink);
+  font:22px/1 Arial,sans-serif;
+}
+.gallery-tools button:hover,.academic-image-viewer button:hover { background:#e8f3eb; }
+.gallery-page { margin-right:auto; color:#466054; font-variant-numeric:tabular-nums; font-size:14px; }
+.gallery-tools .gallery-toggle { border-color:transparent; font-size:14px; }
+.academic-image-viewer {
+  width:100vw;
+  height:100dvh;
   max-width:none;
   max-height:none;
-  margin:0!important;
-  background:#edf4f0;
-  object-fit:cover;
+  margin:0;
+  padding:16px;
+  border:0;
+  background:#081b17;
+  color:white;
 }
-
-/* Match the first two photos to the third photo's visual size */
-.academic-gallery-page .academic-carousel__slide:nth-child(1) img,
-.academic-gallery-page .academic-carousel__slide:nth-child(2) img{
-  object-position:center 46%;
+.academic-image-viewer[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto; gap:12px; }
+.academic-image-viewer__close { justify-self:end; }
+.academic-image-viewer img { object-fit:contain; width:100%; height:100%; touch-action:pan-y pinch-zoom; }
+.viewer-tools { display:flex; align-items:center; justify-content:center; gap:20px; }
+.viewer-tools button { flex:none; }
+.viewer-tools p { text-align:center; font-size:14px; }
+body:has(.academic-image-viewer[open]) { overflow:hidden; }
+@media(max-width:980px) {
+  .academic-gallery-page main { display:flex; flex-direction:column; gap:24px; padding-block:28px; align-items:stretch; }
+  .academic-copy { display:contents; }
+  .academic-copy h1 { margin:10px 0 0; }
+  .academic-copy h2 { font-size:20px; }
+  .academic-carousel { order:1; }
+  .academic-copy__body { order:2; }
+  .gallery-tools { margin-top:8px; }
 }
-
-/* Fill the third photo across the available frame, starting from the left */
-.academic-gallery-page .academic-carousel__slide:nth-child(3) img{
-  object-position:left center;
-}
-
-.academic-gallery-page footer{
-  width:calc(100% - max(64px,9vw));
-  max-width:1456px;
-}
-
-@media(max-width:980px){
-  .academic-gallery-page{
-    height:auto;
-    min-height:100vh;
-    overflow:auto;
-  }
-  .academic-gallery-page main{
-    grid-template-columns:1fr;
-    gap:28px;
-    padding:30px 24px 40px;
-  }
-  .academic-copy{
-    max-width:720px;
-    padding-bottom:0;
-  }
-  .academic-copy h1{font-size:48px}
-  .academic-gallery-page .academic-carousel__viewport{
-    height:auto;
-    min-height:0;
-  }
-  .academic-gallery-page .academic-carousel__slide{
-    min-height:0;
-    aspect-ratio:16/10;
-    justify-content:center;
-    padding:0!important;
-  }
-  .academic-gallery-page .academic-carousel__slide img{
-    margin:0!important;
-  }
-}
-
-@media(max-width:620px){
-  .academic-gallery-page main{padding:24px 16px 34px}
-  .academic-copy h1{font-size:40px}
-  .academic-copy h2{font-size:20px}
-  .academic-copy p{font-size:14px;line-height:1.8;text-align:left}
-  .academic-copy__quote{font-size:13px}
-  .academic-gallery-page .academic-carousel__slide{
-    aspect-ratio:4/3;
-    padding:0!important;
-  }
-}
-
-/* Keep photos, dots and footer in separate rows within the available height. */
-@media(min-width:981px){
-  .academic-gallery-page main{flex:1 1 0;min-height:0;grid-template-rows:minmax(0,1fr);overflow-y:auto;padding-bottom:24px}
-  .academic-gallery-page .academic-carousel{height:100%;max-height:746px;min-height:0}
-  .academic-gallery-page .academic-carousel__viewport{height:auto;min-height:0;flex:1 1 0}
-  .academic-gallery-page .academic-carousel__dots{min-height:18px;margin-top:12px;flex:0 0 18px}
-  .academic-gallery-page footer{position:relative;flex:0 0 auto;margin-top:0;padding:12px 0;z-index:1}
-}
-@media(min-width:981px) and (max-height:720px){
-  .academic-copy{padding:0}
-  .academic-copy h1{font-size:42px}
-  .academic-copy__rule{margin:14px 0 16px}
-  .academic-copy h2{font-size:20px;margin-bottom:12px}
-  .academic-copy p{font-size:13px;line-height:1.65;margin-bottom:10px}
-  .academic-copy__quote{margin-top:14px!important}
+@media(prefers-reduced-motion:reduce) {
+  .academic-carousel__track { transition:none; }
 }

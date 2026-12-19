@@ -7,134 +7,140 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>学术共进 · 团队建设 | AMBIC</title>
   <meta name="description" content="先进集成电路材料与类脑芯片课题组学术共进活动影像。">
-  <link rel="stylesheet" href="culture.css?v=20261219">
-  <link rel="stylesheet" href="academic-layout.css?v=return-direct-20260913">
-<style>
-.academic-carousel__slide img{cursor:zoom-in}
-.academic-image-viewer{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:48px 20px 20px;border:0;background:rgba(10,18,15,.96);overflow:hidden}
-.academic-image-viewer::backdrop{background:rgba(0,0,0,.8)}
-.academic-image-viewer img{display:block;width:100%;height:100%;object-fit:contain;border:0;border-radius:0}
-.academic-image-viewer__close{position:absolute;right:16px;top:8px;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:#fff;color:#182520;font-size:28px;cursor:pointer}
-</style><link rel="prefetch" href="../index.html?page=news">
+  <link rel="stylesheet" href="culture.css?v=20261219-gallery">
+  <link rel="stylesheet" href="academic-layout.css?v=20261219-gallery">
+<link rel="prefetch" href="../index.html?page=news">
 </head>
 <body class="academic-gallery-page">
   <header>
-    <a class="brand" href="../index.html#home" aria-label="AMBIC 首页">AMBIC</a>
-    <a class="back" href="../index.html?page=news#news">返回</a>
+    <a class="brand" href="../index.html#home" aria-label="中山大学 AMBIC 首页"><img src="../assets/brand-pair.svg" width="800" height="130" alt="中山大学 · AMBIC Laboratory"></a>
+    <a class="back" href="../index.html#news">← 团队建设</a>
   </header>
 
   <main>
     <section class="academic-copy" aria-labelledby="gallery-title">
-      <p class="academic-copy__kicker">ACADEMIC EXCHANGE</p>
+      <div><p class="eyebrow">ACADEMIC EXCHANGE</p>
       <h1 id="gallery-title">学术共进</h1>
-      <div class="academic-copy__rule" aria-hidden="true"></div>
+      </div>
+      <div class="academic-copy__body">
       <h2>在讨论中发现问题，在交流中推进研究。</h2>
       <p>组会是课题组分享进展、梳理问题与碰撞想法的重要时刻。一次汇报、一次追问、一次讨论，往往都会让研究思路更加清晰，也让不同方向之间产生新的连接。</p>
       <p>这些照片拍摄于组会结束之后。镜头记录的不只是一次合影，也记录着大家共同讨论、相互启发、一起把问题向前推进的科研日常。</p>
       <p class="academic-copy__quote">共同思考 · 共同探索 · 共同成长</p>
+      </div>
     </section>
 
     <section class="academic-carousel" aria-label="学术共进活动照片">
       <div class="academic-carousel__viewport">
         <div class="academic-carousel__track">
           <figure class="academic-carousel__slide is-active">
-            <img src="../assets/academic-group-20260912-01.jpg" alt="课题组成员组会结束后在中山大学材料学院合影" fetchpriority="high" decoding="async">
+            <button type="button" aria-haspopup="dialog"><img src="../assets/academic-group-20260912-01.jpg" alt="课题组成员组会结束后在中山大学材料学院合影" fetchpriority="high" decoding="async"></button>
           </figure>
           <figure class="academic-carousel__slide">
-            <img src="../assets/academic-group-20260912-02.jpg" alt="课题组成员组会结束后在中山大学材料学院比心合影" loading="lazy" decoding="async" fetchpriority="low">
+            <button type="button" aria-haspopup="dialog"><img src="../assets/academic-group-20260912-02.jpg" alt="课题组成员组会结束后在中山大学材料学院比心合影" loading="lazy" decoding="async" fetchpriority="low"></button>
           </figure>
           <figure class="academic-carousel__slide">
-            <img src="../assets/academic-gallery-06.jpg" alt="课题组成员在教学楼前合影" loading="lazy" decoding="async" fetchpriority="low">
+            <button type="button" aria-haspopup="dialog"><img src="../assets/academic-gallery-06.jpg" alt="课题组成员在教学楼前合影" loading="lazy" decoding="async" fetchpriority="low"></button>
           </figure>
         </div>
-        <button class="academic-carousel__arrow academic-carousel__arrow--prev" type="button" aria-label="上一张">&#8249;</button>
-        <button class="academic-carousel__arrow academic-carousel__arrow--next" type="button" aria-label="下一张">&#8250;</button>
       </div>
-      <div class="academic-carousel__dots" aria-label="选择照片"></div>
+      <div class="gallery-tools">
+        <span class="gallery-page"></span>
+        <button type="button" class="gallery-toggle"></button>
+        <button type="button" data-step="-1" aria-label="上一张">←</button>
+        <button type="button" data-step="1" aria-label="下一张">→</button>
+      </div>
     </section>
   </main>
-
   <footer>
     <span>AMBIC LABORATORY</span>
     <span>SUN YAT-SEN UNIVERSITY</span>
   </footer>
-  <dialog class="academic-image-viewer" aria-label="查看活动照片大图">
-    <button class="academic-image-viewer__close" type="button" aria-label="关闭大图">×</button>
+  <dialog class="academic-image-viewer" aria-label="活动大图">
+    <button type="button" class="academic-image-viewer__close" aria-label="关闭大图">×</button>
     <img alt="" decoding="async">
+    <div class="viewer-tools">
+      <button type="button" data-step="-1" aria-label="上一张">←</button>
+      <p aria-live="polite"></p>
+      <button type="button" data-step="1" aria-label="下一张">→</button>
+    </div>
   </dialog>
   <script>
-    (() => {
-      const carousel = document.querySelector('.academic-carousel');
-      const track = carousel.querySelector('.academic-carousel__track');
-      const slides = [...carousel.querySelectorAll('.academic-carousel__slide')];
-      const dots = carousel.querySelector('.academic-carousel__dots');
-      let current = 0;
-      let timer;
-      const viewer = document.querySelector('.academic-image-viewer');
-      const largeImage = viewer.querySelector('img');
-      carousel.querySelectorAll('.academic-carousel__slide img').forEach(image => {
-        image.addEventListener('dblclick', () => {
-          largeImage.src = image.currentSrc || image.src;
-          largeImage.alt = image.alt;
-          clearInterval(timer);
-          viewer.showModal();
-        });
-      });
-      viewer.querySelector('button').addEventListener('click', () => viewer.close());
-      viewer.addEventListener('click', event => {
-        if (event.target === viewer) viewer.close();
-      });
-      largeImage.addEventListener('dblclick', () => viewer.close());
-      viewer.addEventListener('close', () => {
-        largeImage.removeAttribute('src');
-        start();
-      });
+    const gallery = document.querySelector('.academic-carousel');
+    const track = gallery.querySelector('.academic-carousel__track');
+    const slides = [...track.children];
+    const toggle = gallery.querySelector('.gallery-toggle');
+    const viewer = document.querySelector('dialog');
+    const largeImage = viewer.querySelector('img');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0;
+    let timer;
+    let paused = motion.matches;
 
-      if (slides.length <= 1) {
-        carousel.querySelectorAll('.academic-carousel__arrow, .academic-carousel__dots')
-          .forEach(control => control.hidden = true);
-        return;
+    function updateViewer() {
+      const image = slides[current].querySelector('img');
+      largeImage.src = image.currentSrc || image.src;
+      largeImage.alt = image.alt;
+      viewer.querySelector('p').textContent = image.alt;
+    }
+    function sync() {
+      clearInterval(timer);
+      toggle.textContent = paused ? '播放' : '暂停';
+      toggle.setAttribute('aria-label', paused ? '播放轮播' : '暂停轮播');
+      if (!paused && !document.hidden && !viewer.open && !track.matches(':hover,:focus-within')) {
+        timer = setInterval(() => show(current + 1), 6000);
       }
-
-      slides.forEach((_, index) => {
-        const dot = document.createElement('button');
-        dot.type = 'button';
-        dot.setAttribute('aria-label', `查看第 ${index + 1} 张照片`);
-        dot.addEventListener('click', () => show(index, true));
-        dots.appendChild(dot);
+    }
+    function show(index) {
+      current = (index + slides.length) % slides.length;
+      track.style.transform = 'translateX(-' + current * 100 + '%)';
+      const moveFocus = track.contains(document.activeElement);
+      slides.forEach((slide, i) => { slide.inert = current !== i; });
+      if (moveFocus) slides[current].querySelector('button').focus({preventScroll:true});
+      gallery.querySelector('.gallery-page').textContent = (current + 1) + ' / ' + slides.length;
+      if (viewer.open) updateViewer();
+    }
+    track.addEventListener('click', event => {
+      if (!event.target.closest('button')) return;
+      updateViewer();
+      viewer.showModal();
+      sync();
+    });
+    viewer.querySelector('.academic-image-viewer__close').onclick = () => viewer.close();
+    viewer.addEventListener('close', () => {
+      slides[current].querySelector('button').focus({preventScroll:true});
+      sync();
+    });
+    document.querySelectorAll('[data-step]').forEach(button => {
+      button.onclick = () => show(current + Number(button.dataset.step));
+    });
+    [gallery,viewer].forEach(container => {
+      container.addEventListener('keydown', event => {
+        if (event.altKey || !['ArrowRight','ArrowLeft'].includes(event.key)) return;
+        event.preventDefault();
+        show(current + (event.key === 'ArrowRight' ? 1 : -1));
       });
-
-      const dotButtons = [...dots.children];
-      function show(index, restart = false) {
-        current = (index + slides.length) % slides.length;
-        track.style.transform = `translate3d(-${current * 100}%,0,0)`;
-        slides.forEach((slide, i) => slide.classList.toggle('is-active', i === current));
-        dotButtons.forEach((dot, i) => dot.classList.toggle('is-active', i === current));
-        if (restart) start();
-      }
-      function start() {
-        clearInterval(timer);
-        if (viewer.open || slides.length <= 1) return;
-        timer = setInterval(() => show(current + 1), 3000);
-      }
-
-      carousel.querySelector('.academic-carousel__arrow--prev').addEventListener('click', () => show(current - 1, true));
-      carousel.querySelector('.academic-carousel__arrow--next').addEventListener('click', () => show(current + 1, true));
-      carousel.addEventListener('mouseenter', () => clearInterval(timer));
-      carousel.addEventListener('mouseleave', start);
-      show(0);
-      start();
-    })();
+      let start;
+      container.addEventListener('touchstart', event => {
+        start = event.touches.length === 1 ? event.touches[0] : null;
+      }, {passive:true});
+      container.addEventListener('touchend', event => {
+        if (!start) return;
+        const dx = event.changedTouches[0].clientX - start.clientX;
+        const dy = event.changedTouches[0].clientY - start.clientY;
+        if (Math.abs(dx) > Math.max(55, Math.abs(dy) * 1.8)) show(current + (dx < 0 ? 1 : -1));
+        start = null;
+      }, {passive:true});
+    });
+    toggle.onclick = () => { paused = !paused; sync(); };
+    motion.addEventListener('change', () => { paused = motion.matches; sync(); });
+    document.addEventListener('visibilitychange', sync);
+    track.addEventListener('mouseenter', sync);
+    track.addEventListener('mouseleave', sync);
+    gallery.addEventListener('focusin', sync);
+    gallery.addEventListener('focusout', () => requestAnimationFrame(sync));
+    show(0);
+    sync();
   </script>
-<script>
-(() => {
-  const back=document.querySelector('.back');
-  back.addEventListener('click',event=>{
-    if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
-    event.preventDefault();
-    location.assign(back.href);
-  });
-})();
-</script>
 </body>
 </html>
