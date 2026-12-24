@@ -323,6 +323,7 @@
   document.querySelectorAll('.team-culture-panel').forEach(section => {
     addEntry('团队建设', section.querySelector('h3').textContent, section.querySelector('a').getAttribute('href'), section.textContent);
   });
+  addEntry('研究亮点','让仿视网膜在弱光下看清数字','#research-highlight','钙钛矿 科研进展 暗光成像');
   addEntry('联系我们','校园位置 · 中山大学深圳校区','#map','地图 地址 交通 公常路 66 号');
   addEntry('联系我们','电话与教师邮箱','#contact',document.querySelector('.contact-info').textContent);
   addEntry('论文解读','协同创新 · 论文解读','team-culture/collaboration.html','论文讲解');
