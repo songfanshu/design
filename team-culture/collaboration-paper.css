@@ -323,3 +323,10 @@ main.article {max-width:1220px;border:0;padding:clamp(24px,4vw,66px) clamp(18px,
   .article section>h2 {font-size:23px;line-height:1.45;}
   .article .toc {gap:3px 12px;}
 }
+
+@media(max-width:640px) {
+  .article {overflow-wrap:anywhere;}
+  .article .metrics {grid-template-columns:repeat(3,minmax(0,1fr));}
+  .article .metrics strong {font-size:clamp(16px,4.4vw,22px);}
+  .article .metrics>div {min-width:0;}
+}
